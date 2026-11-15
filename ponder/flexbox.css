@@ -17,13 +17,13 @@ max-width: 100%;
 .main-nav {
 list-style-type: none;
 display: flex;
-gap: lem;
+gap: 1em;
 flex-direction: column;
 }
 .media-card {
     display: flex;
     flex-direction: column;
-    gap: lem;
+    gap: 1em;
 }
 .gallery {
     display: flex;
@@ -41,7 +41,7 @@ margin-top: 50px;
 @media screen and (min-width: 550px) {
     .main-nav {
         flex-direction: row;
-        justify-content: flex-end
+        justify-content: flex-end;
     }
     .media-card {
         flex-direction: row;
