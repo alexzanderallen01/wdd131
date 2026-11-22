@@ -27,8 +27,6 @@ function searchFruit(item){
 }
 console.log(filterFruit);
 
-
-
 function compareFn(a,b) {
   if (a.price < b.price) {
     return -1;
@@ -53,9 +51,8 @@ const products = [
   }
 ];
            
-let productSort =products.sort(compareFn);
+let productSort = products.sort(compareFn);
 console.log(productSort);
-
 
 const animals = [
   {
@@ -86,9 +83,9 @@ function searchList(item){
 }
 console.log(filteredList);
 
-let queryTraits = 'strong';
-let filteredTraits= animals.filter(searchTraits);
-function queryTraits(item){
-    return item.traits.find((trait) => trait.toLowerCase().includes(query.toLowerCase()));
+let queryTrait = 'strong';
+let filteredTraits = animals.filter(searchTraits);
+function searchTraits(item){
+    return item.traits.find((trait) => trait.toLowerCase().includes(queryTrait.toLowerCase()));
 }
 console.log(filteredTraits);
