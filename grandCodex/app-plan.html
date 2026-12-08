@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Planning document for The Grand Codex WDD 131 final project.">
+  <meta name="author" content="Alexzander Allen">
+  <title>The Grand Codex | App Plan</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      max-width: 950px;
+      margin: 0 auto;
+      padding: 24px;
+      color: #252525;
+      background: #f3f0e8;
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+    }
+    header, section {
+      margin-bottom: 22px;
+      padding: 22px;
+      background: #fffdf7;
+      border: 1px solid #d5cbb8;
+      border-radius: 8px;
+    }
+    header {
+      color: #f7f0df;
+      background: #252321;
+      text-align: center;
+      border-color: #252321;
+    }
+    h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; }
+    h1 { margin: 0; color: #d6b66e; font-size: 2.4rem; }
+    header p { margin: 5px 0 0; }
+    h2 {
+      margin-top: 0;
+      padding-bottom: 7px;
+      color: #70552b;
+      border-bottom: 2px solid #d6c49e;
+    }
+    h3 { margin-bottom: 5px; color: #493a28; }
+    code {
+      padding: 2px 5px;
+      background: #eee9df;
+      border-radius: 4px;
+    }
+    pre {
+      overflow-x: auto;
+      padding: 14px;
+      background: #282624;
+      color: #f5eddd;
+      border-radius: 6px;
+      white-space: pre-wrap;
+    }
+    table { width: 100%; border-collapse: collapse; }
+    th, td {
+      padding: 9px;
+      border: 1px solid #d5cbb8;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #eee7d9; }
+    .wireframe {
+      margin: 14px 0;
+      padding: 14px;
+      border: 2px dashed #9b8a6a;
+      background: #f8f5ed;
+    }
+    .wire-box {
+      margin: 8px 0;
+      padding: 12px;
+      border: 1px solid #a99b82;
+      background: #fffdf7;
+      text-align: center;
+    }
+    .wire-row {
+      display: flex;
+      gap: 8px;
+    }
+    .wire-row .wire-box { flex: 1; }
+    .small { font-size: .9rem; color: #625b50; }
+    footer { padding: 8px; text-align: center; color: #625b50; }
+    @media (max-width: 600px) {
+      body { padding: 10px; }
+      header, section { padding: 15px; }
+      h1 { font-size: 2rem; }
+      .wire-row { flex-direction: column; gap: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>The Grand Codex</h1>
+    <p><strong>Discover the Unknown.</strong></p>
+    <p class="small">WDD 131 Final Project — App Plan</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>1. Purpose</h2>
+      <p>
+        The Grand Codex is a companion website for a fictional upcoming fantasy
+        role-playing game. Its purpose is to introduce visitors to the game's
+        world through an illustrated archive of its monsters and characters.
+        Visitors can browse entries, search for names, filter the collections,
+        and select an entry to learn more about it.
+      </p>
+    </section>
+
+    <section>
+      <h2>2. Audience</h2>
+      <p>
+        The intended audience is people who enjoy fantasy role-playing games, 
+        fantasy creatures, and character-driven worlds. The site is designed to 
+        generate interest in the game's setting and introduce visitors to its 
+        inhabitants before the game's release.
+      </p>
+    </section>
+
+    <section>
+      <h2>3. Website Description and Content</h2>
+      <p>
+        The website will use a dark-fantasy archive style. Dark charcoal
+        backgrounds, parchment-inspired panels, gold accents, and
+        pixel-art illustrations will create the appearance of an old field
+        journal or game codex.
+      </p>
+      <ul>
+        <li><strong>Home:</strong> Introduces the game and features a selected entry.</li>
+        <li><strong>Bestiary:</strong> Displays the monster collection with searchable and filterable entries.</li>
+        <li><strong>Characters:</strong> Displays character profiles in a separate collection.</li>
+        <li><strong>Credits:</strong> Acknowledges the creators of the artwork used on the site.</li>
+      </ul>
+      <p>
+        The first version will use the ten monster sprites and ten character
+        sprites from the selected Pixel Material Studio packs. Names, roles,
+        classifications, habitats, and descriptions will be original
+        information created for this world.
+      </p>
+    </section>
+
+    <section>
+      <h2>4. Dynamic Elements and JavaScript</h2>
+      <table>
+        <thead>
+          <tr><th>Element</th><th>What it does</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Entry collections</td><td>Monster and character objects are stored in arrays and displayed on the page.</td></tr>
+          <tr><td>Search</td><td>Visitors can search entries by name.</td></tr>
+          <tr><td>Category filter</td><td>Visitors can narrow entries by a classification or role.</td></tr>
+          <tr><td>Sorting</td><td>Visitors can sort the displayed entries alphabetically by name.</td></tr>
+          <tr><td>Entry details</td><td>Selecting a card displays more information about that monster or character.</td></tr>
+          <tr><td>Featured entry</td><td>The home page displays a selected monster or character as a featured discovery.</td></tr>
+        </tbody>
+      </table>
+      <p>
+        JavaScript will use multiple functions, arrays of objects, conditional
+        statements, event listeners, and DOM manipulation. Array methods such
+        as <code>filter()</code>, <code>sort()</code>, and <code>forEach()</code>
+        will be used to search, organize, and display the entries.
+      </p>
+    </section>
+
+    <section>
+      <h2>5. Data and Pseudocode</h2>
+      <h3>Data organization</h3>
+      <p>
+        Each monster and character will be represented by an object. The
+        objects will be stored in separate arrays so each collection can be
+        displayed and filtered independently.
+      </p>
+      <pre>Monster object:
+- name
+- image
+- classification
+- habitat
+- threat level
+- weakness
+- description
+
+Character object:
+- name
+- image
+- role
+- location
+- description</pre>
+
+      <h3>Display entries</h3>
+      <pre>FUNCTION displayEntries(entries)
+    Clear the current entry display
+    FOR EACH entry in entries
+        Create a card using the entry's information
+        Add the card to the page
+    END FOR
+END FUNCTION</pre>
+
+      <h3>Search and filter</h3>
+      <pre>WHEN the search field or category filter changes
+    Get the current search text and selected category
+    Filter the entries by name
+    Filter the remaining entries by category
+    Display the matching entries
+    IF no entries match
+        Display a "no entries found" message
+    END IF</pre>
+
+      <h3>Sort entries</h3>
+      <pre>WHEN the sort selection changes
+    Get the selected collection
+    Sort the entries alphabetically by name
+    Display the sorted entries</pre>
+
+      <h3>Show entry details</h3>
+      <pre>WHEN a visitor selects an entry card
+    Find the selected entry
+    IF the entry is a monster
+        Display monster details
+    ELSE
+        Display character details
+    END IF</pre>
+    </section>
+
+    <section>
+      <h2>6. Wireframe — Representative Archive Page</h2>
+      <p>
+        The archive page will use the same general layout for both monsters
+        and characters. The content and available filter options will change
+        depending on the selected collection. The layout will adjust for
+        smaller screens.
+      </p>
+
+      <h3>Mobile layout</h3>
+      <div class="wireframe">
+        <div class="wire-box"><strong>THE GRAND CODEX</strong><br>Menu</div>
+        <div class="wire-box">Page title: Bestiary<br><span class="small">Short introduction</span></div>
+        <div class="wire-box">Search field</div>
+        <div class="wire-box">Category filter and sort selection</div>
+        <div class="wire-box">Creature image<br>Creature name and classification</div>
+        <div class="wire-box">Creature image<br>Creature name and classification</div>
+        <div class="wire-box">Creature image<br>Creature name and classification</div>
+        <div class="wire-box">Footer and artwork credits</div>
+      </div>
+
+      <h3>Desktop layout</h3>
+      <div class="wireframe">
+        <div class="wire-box"><strong>THE GRAND CODEX</strong>　Home　Bestiary　Characters</div>
+        <div class="wire-box">Page title: Bestiary<br><span class="small">Short introduction</span></div>
+        <div class="wire-row">
+          <div class="wire-box">Search field</div>
+          <div class="wire-box">Category filter</div>
+          <div class="wire-box">Sort selection</div>
+        </div>
+        <div class="wire-row">
+          <div class="wire-box">Creature image<br>Name and classification</div>
+          <div class="wire-box">Creature image<br>Name and classification</div>
+          <div class="wire-box">Creature image<br>Name and classification</div>
+        </div>
+        <div class="wire-row">
+          <div class="wire-box">Creature image<br>Name and classification</div>
+          <div class="wire-box">Creature image<br>Name and classification</div>
+          <div class="wire-box">Creature image<br>Name and classification</div>
+        </div>
+        <div class="wire-box">Footer and artwork credits</div>
+      </div>
+      <p class="small">
+        Selecting a card will open or display a detailed entry containing the
+        larger sprite and its descriptive information.
+      </p>
+    </section>
+
+    <section>
+      <h2>7. Design and Resources</h2>
+      <table>
+        <tbody>
+          <tr><th>Background</th><td>Dark charcoal and dark fantasy imagery where appropriate.</td></tr>
+          <tr><th>Content panels</th><td>Parchment-inspired colors and textures.</td></tr>
+          <tr><th>Accent color</th><td>Muted gold.</td></tr>
+          <tr><th>Typography</th><td>Decorative serif headings with readable body text.</td></tr>
+          <tr><th>Images</th><td>Pixel Material Studio monster and character PNG sprites.</td></tr>
+          <tr><th>Responsive layout</th><td>Mobile-first layout with a responsive card grid.</td></tr>
+        </tbody>
+      </table>
+      <h3>Artwork credits</h3>
+      <p>
+        Monster and character pixel-art assets by Pixel Material Studio.
+        The creator's itch.io pages will be linked in the website footer:
+      </p>
+      <ul>
+        <li><a href="https://pixelartmaterial.itch.io/fr20-10-free-pixel-monsters-png-m">FR20 — Free Pixel Monsters</a></li>
+        <li><a href="https://pixelartmaterial.itch.io/fr15-10-free-pixel-monsters-png-smlll">FR15 — Free Pixel Monsters (Small)</a></li>
+      </ul>
+      <p class="small">
+        The creator's stated license terms allow personal and commercial use. Any additional
+        artwork will be checked separately before use.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    The Grand Codex — WDD 131 Final Project Plan
+  </footer>
+</body>
+</html>
