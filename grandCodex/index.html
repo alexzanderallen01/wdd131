@@ -1,11 +1,148 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta name="description" content="Explore The Grand Codex, an archive of fantasy creatures, characters, and discoveries.">
+    <meta name="author" content="Alexzander Allen">
+    <title>The Grand Codex</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
-    
+    <header>
+        <div class="logo">
+            <h1>The Grand Codex</h1>
+            <p>Discover the Unknown.</p>
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#bestiary">Bestiary</a></li>
+                <li><a href="#characters">Characters</a></li>
+                <li><a href="#credits">Credits</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h2>Discover the Unknown</h2>
+                <p>
+                    Beyond the borders of civilization lies a world
+                    filled with forgotten secrets, dangerous creatures,
+                    and extraordinary individuals.
+                </p>
+                <p>
+                    Explore the archives and uncover the inhabitants
+                    of a world waiting to be discovered.
+                </p>
+                <a href="#bestiary" class="explore-button">
+                    Explore the Bestiary
+                </a>
+            </div>
+        </section>
+
+        <section id="featured" class="featured-section">
+            <h2>Featured Discovery</h2>
+            <div id="featured-entry">
+                <!-- Featured entry will be added with JavaScript. -->
+            </div>
+        </section>
+
+        <section id="bestiary" class="archive-section">
+            <div class="section-heading">
+                <h2>The Bestiary</h2>
+                <p>
+                    A record of the creatures discovered throughout
+                    the known world.
+                </p>
+            </div>
+
+            <div class="archive-controls">
+                <label for="monster-search">Search Monsters</label>
+                <input
+                    type="search"
+                    id="monster-search"
+                    placeholder="Enter a monster name..."
+                >
+
+                <label for="monster-filter">Classification</label>
+                <select id="monster-filter">
+                    <option value="all">All Classifications</option>
+                </select>
+
+                <label for="monster-sort">Sort By</label>
+                <select id="monster-sort">
+                    <option value="name">Name (A-Z)</option>
+                    <option value="name-desc">Name (Z-A)</option>
+                </select>
+            </div>
+
+            <div id="monster-list" class="card-grid">
+                <!-- Monster cards will be added with JavaScript. -->
+            </div>
+        </section>
+
+        <section id="characters" class="archive-section">
+            <div class="section-heading">
+                <h2>Known Inhabitants</h2>
+                <p>
+                    Meet the individuals who shape the world and
+                    its many stories.
+                </p>
+            </div>
+
+            <div class="archive-controls">
+                <label for="character-search">Search Characters</label>
+                <input
+                    type="search"
+                    id="character-search"
+                    placeholder="Enter a character name..."
+                >
+
+                <label for="character-filter">Role</label>
+                <select id="character-filter">
+                    <option value="all">All Roles</option>
+                </select>
+
+                <label for="character-sort">Sort By</label>
+                <select id="character-sort">
+                    <option value="name">Name (A-Z)</option>
+                    <option value="name-desc">Name (Z-A)</option>
+                </select>
+            </div>
+
+            <div id="character-list" class="card-grid">
+                <!-- Character cards will be added with JavaScript. -->
+            </div>
+        </section>
+    </main>
+
+    <dialog id="entry-dialog">
+        <div id="dialog-content">
+            <!-- Selected entry details will be added with JavaScript. -->
+        </div>
+        <button id="close-dialog" type="button">Close</button>
+    </dialog>
+
+    <footer id="credits">
+        <h2>Artwork Credits</h2>
+        <p>
+            Monster, character, and background artwork by
+            <a href="https://pixelartmaterial.itch.io/"
+               target="_blank" rel="noopener noreferrer">
+                Pixel Material Studio
+            </a>.
+        </p>
+        <p>
+            Used under the creator's asset license.
+            Additional credit is provided in appreciation of the artwork.
+        </p>
+        <p>&copy; 2026 The Grand Codex</p>
+    </footer>
 </body>
 </html>
